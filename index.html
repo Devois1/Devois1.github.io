@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7138c8">
+<meta name="description" content="NEXORA — Le savoir sans limites.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<title>NEXORA</title>
+<style>
+:root{--purple:#7138c8;--deep:#54239a;--bg:#f5f0ff;--ink:#38234f;--muted:#766b83;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px #32105c12;position:sticky;top:0;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--deep);font-size:23px;letter-spacing:.5px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--purple);color:white;display:grid;place-items:center;font-size:22px}
+.stats{font-size:13px;font-weight:700;color:var(--deep)}
+main{max-width:760px;margin:auto;padding:18px 15px 100px}
+.hero{background:linear-gradient(135deg,#7138c8,#9a70df);color:white;border-radius:22px;padding:22px;margin-bottom:20px}
+.hero small{opacity:.85;font-weight:700;letter-spacing:1px}.hero h1{margin:8px 0;font-size:27px}.hero p{margin:0 0 16px;opacity:.94}
+.progress{height:9px;background:#ffffff55;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:white;border-radius:20px}
+h2{font-size:19px;margin:22px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:white;border-radius:17px;padding:16px;border:2px solid transparent;box-shadow:0 3px 12px #32105c0b}
+.subject{cursor:pointer;text-align:left;width:100%;color:var(--ink);font:inherit}.subject:active{transform:scale(.98)}
+.subject .emoji{font-size:26px}.subject strong{display:block;margin:7px 0 3px}.muted{color:var(--muted);font-size:13px}
+.lesson{display:flex;align-items:center;gap:12px}.lesson .emoji{font-size:30px}
+button,.btn{border:0;border-radius:13px;background:var(--purple);color:white;padding:12px 16px;font-weight:750;font-size:15px;cursor:pointer}
+button.secondary{background:#eee5fb;color:var(--deep)}
+.full{width:100%;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:center;gap:0;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 16px #32105c12;z-index:3}
+nav button{background:transparent;color:#81748e;flex:1;max-width:180px;padding:8px 4px;font-size:12px}
+nav button.active{background:#eee5fb;color:var(--deep)}
+nav span{display:block;font-size:20px;margin-bottom:2px}
+select{width:100%;padding:12px;border:1px solid #e3d8f2;border-radius:12px;background:white;color:var(--ink);font:inherit;margin:7px 0 14px}
+.hidden{display:none}.pill{display:inline-block;background:#e8ddf8;color:var(--deep);padding:5px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.notice{background:#fff;border-radius:14px;padding:13px;color:var(--muted);font-size:13px;line-height:1.5}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div>NEXORA</div><div class="stats">🔥 <b id="streak">1</b> jour　💎 <b id="xp">0</b> XP</div></header>
+<main>
+<section id="home">
+ <div class="hero"><small>TON ESPACE D'APPRENTISSAGE</small><h1>Le savoir sans limites.</h1><p>Progresse à ton rythme, une leçon après l'autre.</p><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px"><b>Objectif quotidien</b><b id="goalText">0 / 20 XP</b></div><div class="progress"><span id="goalBar"></span></div></div>
+ <h2>Reprendre ton parcours</h2><div class="card lesson"><div class="emoji">🧬</div><div style="flex:1"><strong>Les bases de la génétique</strong><div class="muted">SVT · Première générale</div></div><button onclick="openCourse('SVT')">Ouvrir</button></div>
+ <h2>Explorer les matières</h2><div class="grid" id="homeSubjects"></div>
+</section>
+<section id="courses" class="hidden"><h2>Mes cours</h2><p class="muted">Choisis une matière pour découvrir son parcours.</p><div class="grid" id="courseSubjects"></div><div id="courseDetail"></div></section>
+<section id="challenges" class="hidden"><h2>Défis et récompenses</h2><div class="card"><div style="font-size:28px;font-weight:900;color:var(--deep)" id="xpBig">0 XP</div><b>Ton expérience</b><p class="muted">Termine des leçons pour gagner des points.</p><div class="pill">Objectif : 20 XP par jour</div></div><h2>Ton avancée</h2><div class="card"><b id="completedCount">0 leçon terminée</b><p class="muted">Chaque leçon terminée fait avancer ton parcours.</p></div></section>
+<section id="profile" class="hidden"><h2>Mon profil</h2><div class="card"><b>Langue de l'application</b><select id="language"><option>Français</option><option>English</option><option>Español</option><option>Deutsch</option><option>Italiano</option><option>Português</option><option>العربية</option><option>中文</option><option>日本語</option></select><b>Niveau d'étude</b><select id="level"><option>Collège</option><option>Seconde</option><option selected>Première générale</option><option>Terminale générale</option><option>Licence</option><option>Master</option><option>Doctorat</option></select><button class="full" onclick="saveProfile()">Enregistrer mes choix</button></div><p class="notice">Cette première version est un prototype local : tes progrès sont enregistrés sur cet appareil. Les comptes en ligne, les cours complets et la synchronisation ne sont pas encore connectés.</p></section>
+</main>
+<nav>
+<button class="active" data-tab="home" onclick="showTab('home',this)"><span>⌂</span>Accueil</button>
+<button data-tab="courses" onclick="showTab('courses',this)"><span>📚</span>Cours</button>
+<button data-tab="challenges" onclick="showTab('challenges',this)"><span>🏆</span>Défis</button>
+<button data-tab="profile" onclick="showTab('profile',this)"><span>☺</span>Profil</button>
+</nav>
+<script>
+const subjects=[['Mathématiques','➗'],['Français','📖'],['SVT','🧬'],['Physique-chimie','⚛️'],['Histoire-géo','🌍'],['Philosophie','💭'],['Langues','🌐'],['SES','📊'],['NSI','💻'],['HGGSP','🏛️'],['Arts','🎨'],['Droit','⚖️'],['Économie','📈'],['Informatique','🖥️'],['Biologie','🔬']];
+let state=JSON.parse(localStorage.getItem('nexora')||'{"xp":0,"done":[],"level":"Première générale","language":"Français"}');
+function persist(){localStorage.setItem('nexora',JSON.stringify(state));updateStats()}
+function updateStats(){document.getElementById('xp').textContent=state.xp;document.getElementById('xpBig').textContent=state.xp+' XP';document.getElementById('completedCount').textContent=state.done.length+' leçon(s) terminée(s)';document.getElementById('goalText').textContent=Math.min(state.xp,20)+' / 20 XP';document.getElementById('goalBar').style.width=Math.min(state.xp/20*100,100)+'%'}
+function makeSubjects(id){document.getElementById(id).innerHTML=subjects.map(([n,e])=>`<button class="card subject" onclick="openCourse('${n.replaceAll("'","")}')"><span class="emoji">${e}</span><strong>${n}</strong><span class="muted">Découvrir les cours</span></button>`).join('')}
+function showTab(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));(btn||document.querySelector(`[data-tab="${id}"]`)).classList.add('active')}
+function openCourse(name){showTab('courses');document.getElementById('courseDetail').innerHTML=`<h2>${name} · Parcours</h2><div class="card"><span class="pill">${state.level}</span><h3>Leçon 1 : Les fondamentaux</h3><p class="muted">Une première étape pour découvrir les notions essentielles, avec explications et exercices.</p><button class="full" onclick="completeLesson('${name.replaceAll("'","")}')">Terminer cette leçon · +10 XP</button></div>`;document.getElementById('courseDetail').scrollIntoView({behavior:'smooth'})}
+function completeLesson(name){const key=name+'-fundamentals';if(!state.done.includes(key)){state.done.push(key);state.xp+=10;persist()}document.getElementById('courseDetail').innerHTML=`<div class="card"><h3>🎉 Bravo !</h3><p>Leçon terminée : ${name}</p><span class="pill">+10 XP</span></div>`}
+function saveProfile(){state.language=document.getElementById('language').value;state.level=document.getElementById('level').value;persist();alert('Tes préférences sont enregistrées sur cet appareil.')}
+makeSubjects('homeSubjects');makeSubjects('courseSubjects');document.getElementById('language').value=state.language;document.getElementById('level').value=state.level;updateStats();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
+</script>
+</body></html>
