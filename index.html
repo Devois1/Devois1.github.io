@@ -1,72 +1,115 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7138c8">
-<meta name="description" content="NEXORA — Le savoir sans limites.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<title>NEXORA</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6c4ce8"><meta name="description" content="NEXORA — Le savoir sans limites.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<title>NEXORA — Le savoir sans limites</title>
 <style>
-:root{--purple:#7138c8;--deep:#54239a;--bg:#f5f0ff;--ink:#38234f;--muted:#766b83;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px #32105c12;position:sticky;top:0;z-index:2}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--deep);font-size:23px;letter-spacing:.5px}
-.logo{width:38px;height:38px;border-radius:12px;background:var(--purple);color:white;display:grid;place-items:center;font-size:22px}
-.stats{font-size:13px;font-weight:700;color:var(--deep)}
-main{max-width:760px;margin:auto;padding:18px 15px 100px}
-.hero{background:linear-gradient(135deg,#7138c8,#9a70df);color:white;border-radius:22px;padding:22px;margin-bottom:20px}
-.hero small{opacity:.85;font-weight:700;letter-spacing:1px}.hero h1{margin:8px 0;font-size:27px}.hero p{margin:0 0 16px;opacity:.94}
-.progress{height:9px;background:#ffffff55;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:white;border-radius:20px}
-h2{font-size:19px;margin:22px 2px 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.card{background:white;border-radius:17px;padding:16px;border:2px solid transparent;box-shadow:0 3px 12px #32105c0b}
-.subject{cursor:pointer;text-align:left;width:100%;color:var(--ink);font:inherit}.subject:active{transform:scale(.98)}
-.subject .emoji{font-size:26px}.subject strong{display:block;margin:7px 0 3px}.muted{color:var(--muted);font-size:13px}
-.lesson{display:flex;align-items:center;gap:12px}.lesson .emoji{font-size:30px}
-button,.btn{border:0;border-radius:13px;background:var(--purple);color:white;padding:12px 16px;font-weight:750;font-size:15px;cursor:pointer}
-button.secondary{background:#eee5fb;color:var(--deep)}
-.full{width:100%;margin-top:12px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:center;gap:0;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 16px #32105c12;z-index:3}
-nav button{background:transparent;color:#81748e;flex:1;max-width:180px;padding:8px 4px;font-size:12px}
-nav button.active{background:#eee5fb;color:var(--deep)}
-nav span{display:block;font-size:20px;margin-bottom:2px}
-select{width:100%;padding:12px;border:1px solid #e3d8f2;border-radius:12px;background:white;color:var(--ink);font:inherit;margin:7px 0 14px}
-.hidden{display:none}.pill{display:inline-block;background:#e8ddf8;color:var(--deep);padding:5px 9px;border-radius:99px;font-size:12px;font-weight:700}
-.notice{background:#fff;border-radius:14px;padding:13px;color:var(--muted);font-size:13px;line-height:1.5}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
-</head>
+:root{--violet:#6c4ce8;--deep:#34206f;--pale:#f1edff;--ink:#25213a;--muted:#77738b;--green:#32b879;--line:#e8e4f2}
+*{box-sizing:border-box}body{margin:0;background:#f8f7fc;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#5a39d5,#8b6cf2);color:white;padding:22px max(18px,calc((100% - 1050px)/2));}
+.brand{font-size:27px;font-weight:900;letter-spacing:1px}.tag{opacity:.9}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.xp{background:#ffffff26;border:1px solid #ffffff55;padding:8px 13px;border-radius:20px;font-weight:700}
+main{max-width:1050px;margin:auto;padding:20px 16px 70px}.welcome{margin:18px 0 20px}.welcome h1{font-size:25px;margin:0 0 5px}.muted{color:var(--muted)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;background:white;padding:15px;border-radius:18px;border:1px solid var(--line);box-shadow:0 5px 18px #24144d0a}
+label{font-size:13px;font-weight:750;color:#5e5875;display:block;margin-bottom:5px}select,button{font:inherit}select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}
+.progress{margin:16px 0;background:white;border:1px solid var(--line);border-radius:16px;padding:14px}.bar{height:10px;background:#eeeaf8;border-radius:20px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--green);width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px;margin-top:16px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 5px 18px #24144d08}
+.card h3{margin:0 0 5px;font-size:17px}.pill{display:inline-block;background:var(--pale);color:var(--deep);font-size:12px;font-weight:750;border-radius:20px;padding:4px 9px;margin-bottom:8px}
+.btn{border:0;background:var(--violet);color:white;padding:10px 14px;border-radius:12px;font-weight:750;cursor:pointer}.btn.secondary{background:var(--pale);color:var(--deep)}.btn:disabled{opacity:.45}
+.lesson{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:18px}.lesson h2{margin-top:0}.lesson h3{margin-bottom:5px}.lesson p{margin-top:5px}
+.quiz{background:#f8f6ff;padding:14px;border-radius:15px;margin-top:14px}.choice{display:block;width:100%;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);padding:11px;border-radius:11px;margin:7px 0;cursor:pointer}.choice.correct{border-color:var(--green);background:#edfff6}.choice.wrong{border-color:#e77b7b;background:#fff2f2}
+.hidden{display:none}.foot{text-align:center;color:var(--muted);font-size:12px;margin:30px 0}.notice{background:#fff8df;border:1px solid #f1df9c;padding:12px 14px;border-radius:13px;font-size:13px;margin-top:16px}
+@media(max-width:500px){header{padding:18px}.welcome h1{font-size:22px}}
+</style></head>
 <body>
-<header><div class="brand"><div class="logo">✦</div>NEXORA</div><div class="stats">🔥 <b id="streak">1</b> jour　💎 <b id="xp">0</b> XP</div></header>
+<header><div class="top"><div><div class="brand">✦ NEXORA</div><div class="tag">Le savoir sans limites.</div></div><div class="xp">⭐ <span id="xp">0</span> XP</div></div></header>
 <main>
-<section id="home">
- <div class="hero"><small>TON ESPACE D'APPRENTISSAGE</small><h1>Le savoir sans limites.</h1><p>Progresse à ton rythme, une leçon après l'autre.</p><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px"><b>Objectif quotidien</b><b id="goalText">0 / 20 XP</b></div><div class="progress"><span id="goalBar"></span></div></div>
- <h2>Reprendre ton parcours</h2><div class="card lesson"><div class="emoji">🧬</div><div style="flex:1"><strong>Les bases de la génétique</strong><div class="muted">SVT · Première générale</div></div><button onclick="openCourse('SVT')">Ouvrir</button></div>
- <h2>Explorer les matières</h2><div class="grid" id="homeSubjects"></div>
+<section class="welcome"><h1>Ton parcours d’apprentissage</h1><div class="muted">Du collège au doctorat : choisis ton niveau, ta discipline et avance à ton rythme.</div></section>
+<section class="controls">
+<div><label for="level">1. Niveau d’études</label><select id="level"></select></div>
+<div><label for="subject">2. Matière / discipline</label><select id="subject"></select></div>
+<div><label for="lang">Langue de l’interface</label><select id="lang"><option>Français</option><option>English</option><option>Español</option><option>Deutsch</option><option>Italiano</option><option>Português</option><option>العربية</option><option>中文</option><option>日本語</option></select></div>
 </section>
-<section id="courses" class="hidden"><h2>Mes cours</h2><p class="muted">Choisis une matière pour découvrir son parcours.</p><div class="grid" id="courseSubjects"></div><div id="courseDetail"></div></section>
-<section id="challenges" class="hidden"><h2>Défis et récompenses</h2><div class="card"><div style="font-size:28px;font-weight:900;color:var(--deep)" id="xpBig">0 XP</div><b>Ton expérience</b><p class="muted">Termine des leçons pour gagner des points.</p><div class="pill">Objectif : 20 XP par jour</div></div><h2>Ton avancée</h2><div class="card"><b id="completedCount">0 leçon terminée</b><p class="muted">Chaque leçon terminée fait avancer ton parcours.</p></div></section>
-<section id="profile" class="hidden"><h2>Mon profil</h2><div class="card"><b>Langue de l'application</b><select id="language"><option>Français</option><option>English</option><option>Español</option><option>Deutsch</option><option>Italiano</option><option>Português</option><option>العربية</option><option>中文</option><option>日本語</option></select><b>Niveau d'étude</b><select id="level"><option>Collège</option><option>Seconde</option><option selected>Première générale</option><option>Terminale générale</option><option>Licence</option><option>Master</option><option>Doctorat</option></select><button class="full" onclick="saveProfile()">Enregistrer mes choix</button></div><p class="notice">Cette première version est un prototype local : tes progrès sont enregistrés sur cet appareil. Les comptes en ligne, les cours complets et la synchronisation ne sont pas encore connectés.</p></section>
+<section class="progress"><b>Ta progression</b> <span class="muted" id="progressText">0 leçon terminée</span><div class="bar"><span id="progressBar"></span></div></section>
+<h2>Parcours disponibles</h2><div id="courses" class="grid"></div>
+<section id="lesson" class="lesson hidden"></section>
+<div class="notice"><b>À savoir :</b> NEXORA est une plateforme d’apprentissage. Les parcours universitaires, de master et de doctorat sont des ressources pédagogiques et ne délivrent pas de diplôme officiel. Les contenus présentés constituent une base de départ à enrichir et à vérifier selon les programmes et établissements.</div>
+<div class="foot">NEXORA • Apprendre, comprendre, progresser • EPS non incluse</div>
 </main>
-<nav>
-<button class="active" data-tab="home" onclick="showTab('home',this)"><span>⌂</span>Accueil</button>
-<button data-tab="courses" onclick="showTab('courses',this)"><span>📚</span>Cours</button>
-<button data-tab="challenges" onclick="showTab('challenges',this)"><span>🏆</span>Défis</button>
-<button data-tab="profile" onclick="showTab('profile',this)"><span>☺</span>Profil</button>
-</nav>
 <script>
-const subjects=[['Mathématiques','➗'],['Français','📖'],['SVT','🧬'],['Physique-chimie','⚛️'],['Histoire-géo','🌍'],['Philosophie','💭'],['Langues','🌐'],['SES','📊'],['NSI','💻'],['HGGSP','🏛️'],['Arts','🎨'],['Droit','⚖️'],['Économie','📈'],['Informatique','🖥️'],['Biologie','🔬']];
-let state=JSON.parse(localStorage.getItem('nexora')||'{"xp":0,"done":[],"level":"Première générale","language":"Français"}');
-function persist(){localStorage.setItem('nexora',JSON.stringify(state));updateStats()}
-function updateStats(){document.getElementById('xp').textContent=state.xp;document.getElementById('xpBig').textContent=state.xp+' XP';document.getElementById('completedCount').textContent=state.done.length+' leçon(s) terminée(s)';document.getElementById('goalText').textContent=Math.min(state.xp,20)+' / 20 XP';document.getElementById('goalBar').style.width=Math.min(state.xp/20*100,100)+'%'}
-function makeSubjects(id){document.getElementById(id).innerHTML=subjects.map(([n,e])=>`<button class="card subject" onclick="openCourse('${n.replaceAll("'","")}')"><span class="emoji">${e}</span><strong>${n}</strong><span class="muted">Découvrir les cours</span></button>`).join('')}
-function showTab(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));(btn||document.querySelector(`[data-tab="${id}"]`)).classList.add('active')}
-function openCourse(name){showTab('courses');document.getElementById('courseDetail').innerHTML=`<h2>${name} · Parcours</h2><div class="card"><span class="pill">${state.level}</span><h3>Leçon 1 : Les fondamentaux</h3><p class="muted">Une première étape pour découvrir les notions essentielles, avec explications et exercices.</p><button class="full" onclick="completeLesson('${name.replaceAll("'","")}')">Terminer cette leçon · +10 XP</button></div>`;document.getElementById('courseDetail').scrollIntoView({behavior:'smooth'})}
-function completeLesson(name){const key=name+'-fundamentals';if(!state.done.includes(key)){state.done.push(key);state.xp+=10;persist()}document.getElementById('courseDetail').innerHTML=`<div class="card"><h3>🎉 Bravo !</h3><p>Leçon terminée : ${name}</p><span class="pill">+10 XP</span></div>`}
-function saveProfile(){state.language=document.getElementById('language').value;state.level=document.getElementById('level').value;persist();alert('Tes préférences sont enregistrées sur cet appareil.')}
-makeSubjects('homeSubjects');makeSubjects('courseSubjects');document.getElementById('language').value=state.language;document.getElementById('level').value=state.level;updateStats();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
-</script>
+const levels = [
+["6e","Collège"],["5e","Collège"],["4e","Collège"],["3e","Collège"],["Seconde","Lycée"],["Première","Lycée"],["Terminale","Lycée"],
+["Licence 1","Université"],["Licence 2","Université"],["Licence 3","Université"],["Master 1","Master"],["Master 2","Master"],["Doctorat","Recherche"]
+];
+const common = {
+"6e":["Français","Mathématiques","Histoire-géographie","SVT","Physique-chimie","Technologie","Anglais"],
+"5e":["Français","Mathématiques","Histoire-géographie","SVT","Physique-chimie","Technologie","Anglais","Espagnol"],
+"4e":["Français","Mathématiques","Histoire-géographie","SVT","Physique-chimie","Technologie","Anglais","Espagnol"],
+"3e":["Français","Mathématiques","Histoire-géographie","SVT","Physique-chimie","Technologie","Anglais","Espagnol"],
+"Seconde":["Français","Mathématiques","Histoire-géographie","SVT","Physique-chimie","Sciences économiques et sociales","Sciences numériques et technologie","Anglais","Espagnol"],
+"Première":["Français","Mathématiques","Histoire-géographie","Enseignement scientifique","Physique-chimie","SVT","SES","HGGSP","HLP","LLCE","NSI","Sciences de l’ingénieur","Arts","Langues"],
+"Terminale":["Philosophie","Mathématiques","Histoire-géographie","Enseignement scientifique","Physique-chimie","SVT","SES","HGGSP","HLP","LLCE","NSI","Sciences de l’ingénieur","Arts","Langues"],
+"Licence 1":["Mathématiques","Informatique","Biologie","Physique","Chimie","Droit","Économie","Histoire","Lettres","Psychologie","Sociologie","Sciences politiques"],
+"Licence 2":["Mathématiques","Informatique","Biologie","Physique","Chimie","Droit","Économie","Histoire","Lettres","Psychologie","Sociologie","Sciences politiques"],
+"Licence 3":["Mathématiques","Informatique","Biologie","Physique","Chimie","Droit","Économie","Histoire","Lettres","Psychologie","Sociologie","Sciences politiques"],
+"Master 1":["Informatique","Mathématiques","Biologie","Physique","Chimie","Droit","Économie","Histoire","Lettres","Psychologie","Sciences de l’éducation","Sciences politiques"],
+"Master 2":["Informatique","Mathématiques","Biologie","Physique","Chimie","Droit","Économie","Histoire","Lettres","Psychologie","Sciences de l’éducation","Sciences politiques"],
+"Doctorat":["Informatique","Mathématiques","Biologie","Physique","Chimie","Droit","Économie","Histoire","Lettres","Psychologie","Sciences de l’éducation","Sciences politiques"]
+};
+const seed = {
+"Français":[["Comprendre un récit","Un récit raconte une suite d’événements. On distingue le narrateur, les personnages, le cadre spatio-temporel et l’intrigue. Le narrateur peut être extérieur à l’histoire ou participer aux événements.","Quel élément raconte les événements ?","Le narrateur","Le décor","Le lecteur",0]],
+"Mathématiques":[["Fractions et proportions","Une fraction représente une partie d’un tout ou un quotient. Pour comparer des fractions, on peut les mettre au même dénominateur. Une proportion peut être exprimée sous forme de fraction, de nombre décimal ou de pourcentage.","25 % correspond à quelle fraction simplifiée ?","1/4","1/5","1/2",0],["Suites numériques","Une suite associe à chaque entier un nombre appelé terme. Une suite arithmétique s’obtient en ajoutant toujours le même nombre, appelé raison.","Dans une suite arithmétique, on ajoute toujours…","La même raison","Un nombre différent","Le terme précédent au carré",0]],
+"Histoire-géographie":[["Se repérer dans le temps","Une frise chronologique représente les événements dans leur ordre. Les dates permettent de situer les faits et de comparer les périodes historiques.","Quel outil permet d’ordonner des événements dans le temps ?","Une frise chronologique","Une carte physique","Un graphique circulaire",0]],
+"SVT":[["Cellules et organisation du vivant","La cellule est l’unité de base du vivant. Certains organismes sont unicellulaires, d’autres pluricellulaires. Dans un organisme pluricellulaire, les cellules peuvent se spécialiser.","Quelle est l’unité de base du vivant ?","La cellule","L’organe","L’écosystème",0],["ADN et information génétique","L’ADN porte une information génétique organisée en séquences. Un gène est une portion d’ADN impliquée dans la réalisation d’un caractère via la production d’un ARN ou d’une protéine.","Un gène est…","Une portion d’ADN","Une cellule entière","Un organe",0]],
+"Physique-chimie":[["Matière et transformations","La matière est constituée d’entités microscopiques. Lors d’une transformation chimique, les atomes se conservent et se réorganisent pour former de nouvelles espèces chimiques.","Lors d’une réaction chimique, que deviennent les atomes ?","Ils se réorganisent","Ils disparaissent","Ils sont créés",0]],
+"Anglais":[["Construire une phrase simple","En anglais, une phrase affirmative simple suit généralement l’ordre sujet + verbe + complément. Au présent simple, la troisième personne du singulier prend souvent -s au verbe.","Complète : She ___ to school.","goes","go","going",0]],
+"Philosophie":[["Construire une réflexion","Une dissertation philosophique part d’un problème. Il faut définir les termes, faire apparaître une tension, construire une argumentation et examiner plusieurs réponses possibles.","À quoi sert une problématique ?","À formuler le problème à examiner","À répéter le sujet","À annoncer uniquement la conclusion",0]],
+"SES":[["Le marché et les prix","Un marché met en relation une offre et une demande. Le prix d’équilibre est celui pour lequel les quantités offertes et demandées sont égales, dans le modèle concurrentiel simple.","Le prix d’équilibre égalise…","Offre et demande","Impôts et salaires","Production et population",0]],
+"Enseignement scientifique":[["Énergie et conversions","L’énergie peut être transférée ou convertie d’une forme à une autre. Dans une chaîne énergétique, on identifie une source, un convertisseur et un récepteur.","Un convertisseur énergétique…","Transforme une forme d’énergie en une autre","Crée de l’énergie","Supprime toute perte",0]],
+"Informatique":[["Algorithmique : variables","Une variable est un espace nommé qui permet de stocker une valeur utilisée par un programme. Une affectation donne ou remplace la valeur d’une variable.","Quel est le rôle d’une variable ?","Stocker une valeur","Afficher obligatoirement une image","Connecter un ordinateur à Internet",0]],
+"Droit":[["La règle de droit","La règle de droit est une règle de conduite générale, obligatoire et sanctionnée par l’autorité publique. Elle se distingue d’une simple règle morale par son caractère juridiquement contraignant.","Quelle caractéristique distingue la règle de droit ?","Elle est juridiquement obligatoire","Elle est toujours facultative","Elle dépend uniquement des goûts",0]],
+"Économie":[["Offre, demande et prix","L’analyse économique étudie les choix réalisés sous contrainte de ressources limitées. Dans un modèle simple, le prix influence les quantités offertes et demandées.","La rareté signifie que…","Les ressources sont limitées face aux besoins","Tout est disponible sans limite","Les prix sont toujours nuls",0]],
+"Biologie":[["Méthode scientifique en biologie","Une démarche scientifique formule une question, construit des hypothèses, recueille des observations ou des mesures, puis confronte les résultats aux hypothèses.","Que fait-on après avoir formulé une hypothèse ?","On la confronte à des données","On la considère automatiquement vraie","On évite toute observation",0]],
+"Physique":[["Modéliser un phénomène","Un modèle physique représente certains aspects d’un phénomène afin de l’expliquer ou de prévoir son évolution. Il repose sur des hypothèses et possède un domaine de validité.","Un modèle scientifique sert notamment à…","Expliquer et prévoir","Remplacer toutes les observations","Être vrai dans toutes les situations",0]],
+"Chimie":[["Quantité de matière","La mole est l’unité de quantité de matière. Pour un échantillon de masse m et une masse molaire M, la relation est n = m/M.","Quelle relation relie n, m et M ?","n = m/M","n = m×M","n = M/m",0]],
+"Psychologie":[["Observer et interpréter","La psychologie étudie les comportements et les processus mentaux à l’aide de méthodes variées. Il faut distinguer une observation, une interprétation et une conclusion.","Pourquoi distinguer observation et interprétation ?","Pour limiter les conclusions hâtives","Pour supprimer les données","Pour éviter les hypothèses",0]],
+"Histoire":[["Analyser une source historique","Une source historique doit être contextualisée : auteur, date, nature, destinataire et intention. Elle apporte des informations, mais doit être confrontée à d’autres sources.","Pourquoi confronter plusieurs sources ?","Pour comparer les informations et les points de vue","Pour choisir la plus longue","Pour éviter le contexte",0]],
+"Économie et gestion":[["Décision et ressources","Une organisation mobilise des ressources humaines, matérielles et financières pour atteindre des objectifs. Une décision doit tenir compte des contraintes et des effets attendus.","Une décision de gestion tient compte…","Des objectifs et des contraintes","Uniquement du hasard","Uniquement de la publicité",0]],
+"Recherche":[["Construire une question de recherche","Un projet de recherche délimite un objet, formule une question précise, situe les travaux existants et choisit une méthode cohérente. La faisabilité et l’éthique doivent être examinées.","Une bonne question de recherche doit être…","Précise et investigable","Impossible à vérifier","Sans lien avec la littérature",0]]
+};
+function makeCourse(level,subject,index){
+ let bank=seed[subject]||seed["Recherche"];
+ let pick=bank[index%bank.length];
+ let intro=pick[1];
+ if(["Master 1","Master 2","Doctorat"].includes(level)) intro += " À un niveau avancé, il faut également discuter les limites du cadre théorique, justifier les choix méthodologiques et documenter les sources.";
+ if(["Licence 1","Licence 2","Licence 3"].includes(level)) intro += " À l’université, on attend une définition rigoureuse des notions, une argumentation structurée et l’usage de références adaptées.";
+ return {title:pick[0],text:intro,q:pick[2],opts:pick.slice(3,6),answer:pick[6]};
+}
+const levelEl=document.getElementById('level'), subjectEl=document.getElementById('subject');
+levels.forEach(([l,g])=>{let o=document.createElement('option');o.value=l;o.textContent=l+' — '+g;levelEl.append(o)});
+let xp=Number(localStorage.getItem('nexora_xp')||0),done=JSON.parse(localStorage.getItem('nexora_done')||'[]');
+document.getElementById('xp').textContent=xp;
+function subjects(){let list=common[levelEl.value]||[];subjectEl.innerHTML='';list.forEach(s=>{let o=document.createElement('option');o.textContent=s;subjectEl.append(o)});render()}
+function render(){
+ let level=levelEl.value,subject=subjectEl.value,wrap=document.getElementById('courses');wrap.innerHTML='';
+ let advanced=["Licence 1","Licence 2","Licence 3","Master 1","Master 2","Doctorat"].includes(level);
+ let titles=advanced?["Fondamentaux et concepts","Méthodes et outils","Analyse critique et applications"]:["Cours essentiel","S’entraîner","Approfondir"];
+ titles.forEach((t,i)=>{let c=makeCourse(level,subject,i);let key=level+'|'+subject+'|'+i;let card=document.createElement('article');card.className='card';card.innerHTML=`<span class="pill">${level} • ${subject}</span><h3>${t}</h3><div><b>${c.title}</b></div><p class="muted">${c.text.slice(0,115)}…</p><button class="btn" ${done.includes(key)?'disabled':''}>${done.includes(key)?'✓ Terminé':'Commencer'}</button>`;card.querySelector('button').onclick=()=>openLesson(level,subject,i,key);wrap.append(card)});
+ document.getElementById('progressText').textContent=done.length+' leçon(s) terminée(s)';
+ document.getElementById('progressBar').style.width=Math.min(100,done.length/Math.max(1,levels.length*3)*100)+'%';
+ document.getElementById('lesson').classList.add('hidden');
+}
+function openLesson(level,subject,i,key){
+ let c=makeCourse(level,subject,i),box=document.getElementById('lesson');box.classList.remove('hidden');
+ box.innerHTML=`<span class="pill">${level} • ${subject}</span><h2>${c.title}</h2><p>${c.text}</p><div class="quiz"><h3>Vérifie ta compréhension</h3><p>${c.q}</p><div id="answers"></div><p id="feedback" aria-live="polite"></p></div><button id="complete" class="btn" disabled>Valider la leçon (+10 XP)</button> <button class="btn secondary" onclick="document.getElementById('lesson').classList.add('hidden')">Fermer</button>`;
+ let a=document.getElementById('answers');c.opts.forEach((v,j)=>{let b=document.createElement('button');b.className='choice';b.textContent=v;b.onclick=()=>{if(a.dataset.locked)return;a.dataset.locked='1';if(j===c.answer){b.classList.add('correct');document.getElementById('feedback').textContent='Bonne réponse !';document.getElementById('complete').disabled=false}else{b.classList.add('wrong');a.children[c.answer].classList.add('correct');document.getElementById('feedback').textContent='Pas tout à fait. Relis le cours puis réessaie dans une autre leçon.'}};a.append(b)});
+ document.getElementById('complete').onclick=()=>{if(!done.includes(key)){done.push(key);xp+=10;localStorage.setItem('nexora_done',JSON.stringify(done));localStorage.setItem('nexora_xp',xp);document.getElementById('xp').textContent=xp;render();box.scrollIntoView({behavior:'smooth'})}};
+ box.scrollIntoView({behavior:'smooth'});
+}
+levelEl.onchange=subjects;subjectEl.onchange=render;subjects();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script><script src="nexora_extension.js"></script>
 </body></html>

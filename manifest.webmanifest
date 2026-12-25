@@ -1,31 +1,21 @@
 {
-  "id": "/",
   "name": "NEXORA — Le savoir sans limites",
   "short_name": "NEXORA",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f0ff",
-  "theme_color": "#7138c8",
-  "description": "Application d’apprentissage NEXORA",
+  "background_color": "#f8f7fc",
+  "theme_color": "#6c4ce8",
+  "description": "Plateforme d'apprentissage du collège au doctorat.",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/png"
     }
   ]
 }
