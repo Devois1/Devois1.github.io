@@ -1,0 +1,136 @@
+{
+  "sources_officielles": [
+    {
+      "exam": "Brevet",
+      "label": "Index Éduscol STI — sujets DNB 2017 à 2026 et ressources par session",
+      "url": "https://sti.eduscol.education.fr/concours_examens/formation/44721",
+      "kind": "Index officiel Éduscol"
+    },
+    {
+      "exam": "Brevet",
+      "label": "DNB 2025 — sujets, corrections et barèmes disponibles",
+      "url": "https://sti.eduscol.education.fr/contenus/formation/53864?title=dnb&type=concours_examen",
+      "kind": "Ressources Éduscol"
+    },
+    {
+      "exam": "Brevet",
+      "label": "Sujet zéro de mathématiques — série générale",
+      "url": "https://eduscol.education.fr/document/20338/download",
+      "kind": "Sujet zéro officiel"
+    },
+    {
+      "exam": "Brevet",
+      "label": "Sujet zéro DNB — mathématiques et sciences",
+      "url": "https://eduscol.education.fr/sti/sites/eduscol.education.fr.sti/files/articles/7212/dnb-2017-sujet-zero-mathssciences2-mpct.pdf",
+      "kind": "Sujet zéro officiel"
+    },
+    {
+      "exam": "Baccalauréat général",
+      "label": "Sujet zéro de spécialité physique-chimie",
+      "url": "https://eduscol.education.fr/media/3964/download",
+      "kind": "Sujet zéro officiel"
+    },
+    {
+      "exam": "Baccalauréat général",
+      "label": "Sujet zéro de spécialité SES",
+      "url": "https://eduscol.education.fr/media/4006/download",
+      "kind": "Sujet zéro officiel"
+    },
+    {
+      "exam": "Baccalauréat général",
+      "label": "Portail Éduscol — ressources et sujets d'examen",
+      "url": "https://eduscol.education.fr/",
+      "kind": "Portail officiel"
+    }
+  ],
+  "entrainements_originaux": {
+    "brevet": [
+      {
+        "matiere": "Français",
+        "titre": "Sujet d'entraînement — compréhension et langue",
+        "duree": "30 min",
+        "consigne": "Lis un court texte narratif choisi par l'enseignant ou l'élève. Présente la situation d'énonciation, explique l'effet d'un champ lexical, puis justifie deux réponses par des citations. Termine par une réécriture en changeant le temps verbal.",
+        "bareme": "10 points : compréhension 4 ; interprétation 2 ; langue 2 ; réécriture 2."
+      },
+      {
+        "matiere": "Mathématiques",
+        "titre": "Sujet d'entraînement — proportionnalité et géométrie",
+        "duree": "35 min",
+        "consigne": "Un plan est à l'échelle 1:2 500. Une distance mesurée sur le plan est de 6,4 cm. Calcule la distance réelle en mètres. Puis explique comment vérifier qu'un triangle est rectangle à partir de ses longueurs.",
+        "bareme": "10 points : conversion et calcul 4 ; théorème adapté 4 ; rédaction et unités 2."
+      },
+      {
+        "matiere": "Histoire-géographie-EMC",
+        "titre": "Sujet d'entraînement — document et paragraphe argumenté",
+        "duree": "30 min",
+        "consigne": "À partir d'un document historique fourni par l'enseignant, identifie sa nature, son auteur, sa date et son contexte. Rédige ensuite un paragraphe organisé qui répond à une question sur la citoyenneté ou les territoires.",
+        "bareme": "10 points : présentation critique 3 ; connaissances 3 ; argumentation 3 ; expression 1."
+      },
+      {
+        "matiere": "Sciences",
+        "titre": "Sujet d'entraînement — démarche scientifique",
+        "duree": "25 min",
+        "consigne": "À partir d'un tableau de mesures fourni, formule une conclusion, identifie la variable testée et propose une amélioration du protocole. Précise ce que les données ne permettent pas d'affirmer.",
+        "bareme": "10 points : lecture des données 3 ; raisonnement 3 ; protocole 2 ; limites 2."
+      },
+      {
+        "matiere": "Oral",
+        "titre": "Sujet d'entraînement — présentation orale",
+        "duree": "5 min de présentation + échange",
+        "consigne": "Présente un projet ou un parcours étudié : question de départ, démarche, deux connaissances mobilisées, bilan personnel argumenté. Prépare des réponses aux questions possibles.",
+        "bareme": "Grille indicative : maîtrise du sujet 5 ; organisation 5 ; expression 5 ; capacité à répondre 5."
+      }
+    ],
+    "bac": [
+      {
+        "matiere": "Français",
+        "titre": "Sujet d'entraînement — commentaire",
+        "duree": "4 h (entraînement adaptable)",
+        "consigne": "Sur un extrait littéraire libre de droits ou fourni par l'enseignant, propose une introduction problématisée, deux ou trois axes d'analyse et une conclusion. Chaque interprétation doit être appuyée sur des procédés précis.",
+        "bareme": "Barème indicatif /20 : compréhension 4 ; analyse 8 ; organisation 4 ; expression 4."
+      },
+      {
+        "matiere": "Mathématiques",
+        "titre": "Sujet d'entraînement — fonctions et probabilités",
+        "duree": "2 h",
+        "consigne": "Étudie une fonction définie sur un intervalle : dérivée, variations et interprétation. Traite ensuite une situation probabiliste en explicitant l'événement étudié et le modèle choisi.",
+        "bareme": "Barème indicatif /20 : calculs 8 ; raisonnement 6 ; interprétation 4 ; rédaction 2."
+      },
+      {
+        "matiere": "HGGSP",
+        "titre": "Sujet d'entraînement — dissertation et étude critique",
+        "duree": "4 h",
+        "consigne": "Construis une problématique sur un enjeu de puissance ou de patrimoine. Présente un plan argumenté, des exemples précis et une étude critique de documents en distinguant informations et points de vue.",
+        "bareme": "Barème indicatif /20 : problématique 4 ; connaissances 6 ; analyse des documents 6 ; organisation 4."
+      },
+      {
+        "matiere": "SES",
+        "titre": "Sujet d'entraînement — raisonnement argumenté",
+        "duree": "4 h",
+        "consigne": "Traite une question problématisée sur la croissance, les inégalités ou l'action publique. Définis les notions, mobilise des mécanismes économiques et sociologiques, puis discute les limites des explications.",
+        "bareme": "Barème indicatif /20 : définitions 4 ; mécanismes 6 ; exemples 4 ; argumentation 4 ; expression 2."
+      },
+      {
+        "matiere": "Physique-chimie",
+        "titre": "Sujet d'entraînement — modélisation expérimentale",
+        "duree": "3 h 30",
+        "consigne": "À partir de données expérimentales fournies, choisis les relations utiles, effectue les conversions, exploite un graphique et discute les incertitudes. Les valeurs sont à créer par l'enseignant pour chaque session.",
+        "bareme": "Barème indicatif /20 : modèle 5 ; calculs 6 ; exploitation 5 ; unités et recul critique 4."
+      },
+      {
+        "matiere": "SVT",
+        "titre": "Sujet d'entraînement — synthèse scientifique",
+        "duree": "3 h 30",
+        "consigne": "À partir d'un corpus de documents, construis une réponse organisée reliant mécanismes moléculaires, cellulaires et évolutifs. Appuie chaque affirmation sur une donnée et distingue résultats et interprétations.",
+        "bareme": "Barème indicatif /20 : connaissances 6 ; analyse 6 ; mise en relation 5 ; rédaction 3."
+      },
+      {
+        "matiere": "Philosophie",
+        "titre": "Sujet d'entraînement — dissertation",
+        "duree": "4 h",
+        "consigne": "Analyse les termes d'un sujet portant sur la liberté, la vérité ou la justice. Formule un problème, construis une progression argumentative et examine au moins une objection sérieuse.",
+        "bareme": "Barème indicatif /20 : analyse du sujet 4 ; problématisation 4 ; argumentation 6 ; exemples et distinctions 3 ; expression 3."
+      }
+    ]
+  }
+}
