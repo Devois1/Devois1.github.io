@@ -29,7 +29,7 @@ const NEXORA_PRACTICE = {"brevet": [{"matiere": "Français", "titre": "Sujet d'e
  const original=document.getElementById('courses');
  original.style.display='none';if(original.previousElementSibling)original.previousElementSibling.style.display='none';
  original.parentNode.insertBefore(nav,original);original.parentNode.insertBefore(panels,original);
- let active='cours',timer=null,remaining=300,dsIndex=0;
+ let active='accueil',timer=null,remaining=300,dsIndex=0;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function selected(){return {level:document.getElementById('level').value,subject:document.getElementById('subject').value}}
  function panel(html){panels.innerHTML=html}
@@ -121,7 +121,7 @@ const NEXORA_PRACTICE = {"brevet": [{"matiere": "Français", "titre": "Sujet d'e
  function render(){if(active==='accueil')homeView();else if(active==='cours')courseView();else if(active==='culture')cultureView();else if(active==='ds')dsView();else if(active==='plus')moreView();}
  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{active=b.dataset.tab;nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render();});
  function moreView(){panel('<section class="nx-panel"><h2>Plus de NEXORA</h2><div class="nx-grid"><article class="nx-panel"><h3>Annales et examens</h3><p>Prépare le Brevet et le Baccalauréat avec des ressources institutionnelles et des sujets d’entraînement.</p><button class="btn" data-more="annales">Ouvrir les annales</button></article><article class="nx-panel"><h3>Événements saisonniers</h3><p>Des activités thématiques pour apprendre autrement au fil de l’année.</p><button class="btn" data-more="saisons">Découvrir</button></article><article class="nx-panel"><h3>Espaces scolaires</h3><p>Accès aux portails officiels École Directe et PRONOTE.</p><button class="btn" data-more="portails">Voir les accès</button></article></div></section>');panels.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{if(b.dataset.more==='annales')annalesView();else if(b.dataset.more==='saisons')seasonsView();else portalsView()});}
- document.getElementById('level').addEventListener('change',()=>{if(active==='cours'||active==='ds')render()});
+ document.getElementById('level').addEventListener('change',()=>{if(active==='cours'||active==='ds'||active==='accueil')render()});
  document.getElementById('subject').addEventListener('change',()=>{if(active==='cours'||active==='ds')render()});
  render();
 })();
