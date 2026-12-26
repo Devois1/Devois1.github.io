@@ -89,14 +89,14 @@ const NEXORA_PRACTICE = {"brevet": [{"matiere": "Français", "titre": "Sujet d'e
    const card=document.createElement('article');card.className='nx-tiktok-card';card.dataset.videoId=v.id;
    const player=document.createElement('div');player.className='nx-tiktok-player';
    const overlay=document.createElement('div');overlay.className='nx-tiktok-overlay';
-   overlay.innerHTML='<span class="nx-tiktok-tag">'+esc(v.tag)+'</span><h2>'+esc(v.title)+'</h2><p>'+esc(v.channel)+' · Vidéo TikTok</p><a href="https://www.tiktok.com/player/v1/'+encodeURIComponent(v.id)+'" target="_blank" rel="noopener">Voir la publication sur TikTok ↗</a>';
+   overlay.innerHTML='<span class="nx-tiktok-tag">'+esc(v.tag)+'</span><h2>'+esc(v.title)+'</h2><p>'+esc(v.channel)+' · Lecture intégrée</p>';
    card.append(player,overlay);return card;
   }
   function loadPlayer(card){
    if(card.dataset.loaded==='1')return;
    const id=card.dataset.videoId,frame=document.createElement('iframe');
-   frame.src='https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&muted=1&controls=1&description=0&music_info=0&loop=0';
-   frame.title='Vidéo TikTok éducative';frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.loading='eager';
+   frame.src='https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?embed_from=oembed&autoplay=1&muted=1&controls=1&description=1&music_info=1';
+   frame.title='Vidéo TikTok éducative intégrée à NEXORA';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='origin';frame.loading='eager';
    card.querySelector('.nx-tiktok-player').appendChild(frame);card.dataset.loaded='1';
   }
   function addBatch(){
@@ -107,6 +107,7 @@ const NEXORA_PRACTICE = {"brevet": [{"matiere": "Français", "titre": "Sujet d'e
    feed.appendChild(frag);
   }
   order=shuffle(videos);addBatch();addBatch();
+  const firstCard=feed.querySelector('.nx-tiktok-card');if(firstCard)loadPlayer(firstCard);
   if('IntersectionObserver' in window){
    const playerObserver=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
