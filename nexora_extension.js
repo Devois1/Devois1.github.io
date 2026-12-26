@@ -107,3 +107,6 @@ const NEXORA_PRACTICE = {"brevet": [{"matiere": "Français", "titre": "Sujet d'e
  document.getElementById('subject').addEventListener('change',()=>{if(active==='cours'||active==='ds')render()});
  render();
 })();
+
+/* NEXORA home layout polish */
+style.textContent += "\n main>.welcome,main>.progress{display:none!important}\n main>.controls{background:transparent;border:0;box-shadow:none;padding:0;margin:10px 0 14px;grid-template-columns:repeat(2,minmax(0,1fr))}\n main>.controls>div{min-width:0}\n main>.controls label{font-size:11px;text-transform:uppercase;letter-spacing:.04em}\n main>.controls select{border:2px solid #e8e1fb;border-radius:14px;font-weight:700}\n @media(max-width:430px){main>.controls{gap:7px}main>.controls select{padding:10px 8px;font-size:13px}}\n";
