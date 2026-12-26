@@ -81,31 +81,31 @@ const NEXORA_PRACTICE = {"brevet": [{"matiere": "Français", "titre": "Sujet d'e
    {id:'1cCTEnxqYqY',title:'Qu’est-ce que la France ?',channel:'1000 idées de culture générale',tag:'CULTURE · SOCIÉTÉ',desc:'Territoire, population, langue et culture : plusieurs clés pour comprendre le pays.',date:'Sélection NEXORA'},
    {id:'FBZykLaTkLY',title:'Quel monde en 2022 ?',channel:'Le Dessous des cartes · ARTE',tag:'GÉOPOLITIQUE',desc:'Une émission plus ancienne pour découvrir la méthode de lecture géopolitique.',date:'Archive · 2022'}
   ];
-  let order=[],cursor=0,observer=null;
+  let order=[],cursor=0;
   const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   function card(v){
-   return '<article class="nx-video-card"><div class="nx-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?playsinline=1&rel=0&modestbranding=1" title="'+esc(v.title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="nx-video-info"><div class="nx-video-meta"><span class="nx-tag">'+v.tag+'</span><span class="nx-video-date">'+esc(v.date)+'</span></div><h3>'+esc(v.title)+'</h3><p class="nx-muted">'+esc(v.channel)+'</p><p>'+esc(v.desc)+'</p><div class="nx-video-actions"><span>▶ Lecture intégrée</span><a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">Source vidéo ↗</a></div></div></article>';
+   return '<article class="nx-video-card"><div class="nx-video-frame" data-video-frame="'+v.id+'"><button class="nx-video-play" type="button" data-play-video="'+v.id+'" aria-label="Lire '+esc(v.title)+'"><img src="https://img.youtube.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><span class="nx-play-icon">▶</span><span class="nx-play-label">Lire dans NEXORA</span></button></div><div class="nx-video-info"><div class="nx-video-meta"><span class="nx-tag">'+v.tag+'</span><span class="nx-video-date">'+esc(v.date)+'</span></div><h3>'+esc(v.title)+'</h3><p class="nx-muted">'+esc(v.channel)+'</p><p>'+esc(v.desc)+'</p><div class="nx-video-actions"><span>▶ Lecture intégrée</span><a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">Source vidéo ↗</a></div></div></article>';
   }
-  panel('<section class="nx-culture-head"><span class="nx-tag">LE FIL DES CURIEUX</span><h2>Culture générale</h2><p>Un fil à faire défiler : lance une vidéo ici, puis continue à découvrir.</p><div class="nx-culture-topics"><span>🌍 Monde</span><span>🏛️ Histoire</span><span>🔬 Sciences</span><span>🎨 Arts</span><span>🧠 Idées</span></div></section><div class="nx-video-feed" id="nxVideoFeed"></div><div class="nx-feed-loader" id="nxFeedLoader"><span class="nx-feed-spinner"></span><span>Chargement de la suite…</span></div><p class="nx-feed-note">Les vidéos restent intégrées dans NEXORA et sont diffusées par leurs chaînes d’origine. Leur disponibilité dépend de la plateforme source.</p></section>');
+  panel('<section class="nx-culture-head"><span class="nx-tag">LE FIL DES CURIEUX</span><h2>Culture générale</h2><p>Appuie sur Lire dans NEXORA pour lancer la vidéo, puis continue à faire défiler.</p><div class="nx-culture-topics"><span>🌍 Monde</span><span>🏛️ Histoire</span><span>🔬 Sciences</span><span>🎨 Arts</span><span>🧠 Idées</span></div></section><div class="nx-video-feed" id="nxVideoFeed"></div><div class="nx-feed-loader" id="nxFeedLoader"><span class="nx-feed-spinner"></span><span>Chargement de la suite…</span></div><p class="nx-feed-note">Les vidéos sont lues dans le lecteur intégré de NEXORA et diffusées par leurs chaînes d’origine.</p></section>');
   const feed=document.getElementById('nxVideoFeed'),loader=document.getElementById('nxFeedLoader');
+  feed.addEventListener('click',ev=>{
+   const btn=ev.target.closest('[data-play-video]');if(!btn)return;
+   const id=btn.dataset.playVideo,frame=btn.closest('[data-video-frame]');if(!frame)return;
+   const iframe=document.createElement('iframe');
+   iframe.src='https://www.youtube.com/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
+   iframe.title='Vidéo NEXORA';iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;iframe.referrerPolicy='origin';
+   frame.replaceChildren(iframe);
+  });
   function addBatch(){
    if(!feed.isConnected)return;
    if(cursor>=order.length){order=shuffle(videos);cursor=0}
    const fragment=document.createDocumentFragment();
-   for(let i=0;i<3;i++){
-    if(cursor>=order.length){order=shuffle(videos);cursor=0}
-    const wrap=document.createElement('div');wrap.innerHTML=card(order[cursor++]);fragment.appendChild(wrap.firstElementChild);
-   }
-   feed.appendChild(fragment);
-   loader.querySelector('span:last-child').textContent='Encore des découvertes à faire défiler';
+   for(let i=0;i<3;i++){if(cursor>=order.length){order=shuffle(videos);cursor=0}const wrap=document.createElement('div');wrap.innerHTML=card(order[cursor++]);fragment.appendChild(wrap.firstElementChild)}
+   feed.appendChild(fragment);loader.querySelector('span:last-child').textContent='Encore des découvertes à faire défiler';
   }
   order=shuffle(videos);addBatch();
-  if('IntersectionObserver' in window){
-   observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))addBatch()},{rootMargin:'700px 0px'});
-   observer.observe(loader);
-  }else{
-   const more=document.createElement('button');more.className='btn';more.textContent='Charger la suite';more.onclick=addBatch;loader.replaceChildren(more);
-  }
+  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))addBatch()},{rootMargin:'700px 0px'});observer.observe(loader)}
+  else{const more=document.createElement('button');more.className='btn';more.textContent='Charger la suite';more.onclick=addBatch;loader.replaceChildren(more)}
  }
  function dsView(){
   const {level,subject}=selected(),mods=(NEXORA_COURSES[level]||{})[subject]||[];
@@ -157,3 +157,6 @@ style.textContent += "\n main>.welcome,main>.progress{display:none!important}\n 
 
 /* NEXORA — fil vidéo immersif et défilement continu */
 style.textContent += "\n.nx-culture-head{margin-bottom:16px}.nx-video-feed{display:flex;flex-direction:column;gap:18px;max-width:760px;margin:0 auto}.nx-video-card{overflow:hidden;background:#fff;border:1px solid #e9e7f1;border-radius:20px;box-shadow:0 5px 22px rgba(32,22,65,.07)}.nx-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#111;overflow:hidden}.nx-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.nx-video-info{padding:15px 16px 16px}.nx-video-info h3{font-size:18px;line-height:1.3;margin:10px 0 5px}.nx-video-info p{margin:6px 0}.nx-video-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.nx-video-date{font-size:11px;color:#817b91}.nx-video-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;margin-top:12px;border-top:1px solid #eeeaf5;font-size:12px;color:#716b80}.nx-video-actions a{font-weight:700;color:#6544c7;text-decoration:none}.nx-feed-loader{display:flex;justify-content:center;align-items:center;gap:10px;padding:24px;color:#77738b;font-size:13px}.nx-feed-spinner{width:17px;height:17px;border:2px solid #e7e1f5;border-top-color:#7755d7;border-radius:50%;animation:nxspin .8s linear infinite}@keyframes nxspin{to{transform:rotate(360deg)}}.nx-feed-note{max-width:760px;margin:0 auto 18px;font-size:11px;color:#858095;text-align:center}@media(max-width:600px){.nx-video-feed{gap:14px}.nx-video-card{border-radius:16px}.nx-video-info{padding:13px}.nx-video-info h3{font-size:16px}.nx-video-frame{aspect-ratio:16/9}}\n";
+
+/* Lecteur vidéo intégré activé au toucher */
+style.textContent += "\n.nx-video-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#111;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}.nx-video-play img{width:100%;height:100%;object-fit:cover;opacity:.82}.nx-play-icon{position:absolute;display:grid;place-items:center;width:68px;height:48px;border-radius:14px;background:#d71920;color:white;font-size:27px;padding-left:4px;box-shadow:0 3px 14px #0006}.nx-play-label{position:absolute;bottom:12px;left:12px;padding:7px 11px;border-radius:20px;background:#171421d9;color:#fff;font-size:12px;font-weight:700}.nx-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}\n";
