@@ -74,40 +74,61 @@ const NEXORA_PRACTICE = {"brevet": [{"matiere": "Français", "titre": "Sujet d'e
  }
  function cultureView(){
   const videos=[
-   {id:'qfgnibgU_G8',title:'2026 : une année contrastée',channel:'Le Dessous des cartes · ARTE',tag:'ACTUALITÉ · GÉOPOLITIQUE',desc:'Un retour en cartes sur les grands événements internationaux de 2026.',date:'17 décembre 2026'},
-   {id:'jS66aYoRa2k',title:'La France et ses outre-mer : des territoires complexes',channel:'Le Dessous des cartes · ARTE',tag:'GÉOGRAPHIE · FRANCE',desc:'Comprendre les enjeux géographiques, sociaux et économiques des territoires ultramarins.',date:'5 avril 2025'},
-   {id:'Y_7mYsZrmyw',title:'Comprendre les guerres contemporaines',channel:'Le Dessous des cartes · ARTE',tag:'GÉOPOLITIQUE',desc:'Une mise en perspective pour mieux comprendre les relations internationales.',date:'Sélection NEXORA'},
-   {id:'3CMEpqTDbF4',title:'La France : histoire et géographie',channel:'VA Plus',tag:'HISTOIRE · GÉOGRAPHIE',desc:'Des repères historiques et géographiques pour mieux connaître la France.',date:'Sélection NEXORA'},
-   {id:'1cCTEnxqYqY',title:'Qu’est-ce que la France ?',channel:'1000 idées de culture générale',tag:'CULTURE · SOCIÉTÉ',desc:'Territoire, population, langue et culture : plusieurs clés pour comprendre le pays.',date:'Sélection NEXORA'},
-   {id:'FBZykLaTkLY',title:'Quel monde en 2022 ?',channel:'Le Dessous des cartes · ARTE',tag:'GÉOPOLITIQUE',desc:'Une émission plus ancienne pour découvrir la méthode de lecture géopolitique.',date:'Archive · 2022'}
+   {id:'7001763513647516934',title:'Physique-chimie en format court',channel:'Monsieurlechat94',tag:'SCIENCES'},
+   {id:'6982963649333808390',title:'Anecdotes et repères historiques',channel:'Manon Bril',tag:'HISTOIRE'},
+   {id:'7001137956836625669',title:'Français : astuces et explications',channel:'Maîtresse Adeline',tag:'FRANÇAIS'},
+   {id:'7001140995693808902',title:'Apprendre avec les enseignants',channel:'Créateur éducatif TikTok',tag:'APPRENDRE'},
+   {id:'7002507803566820613',title:'Découvertes et apprentissages',channel:'Créateur éducatif TikTok',tag:'CULTURE GÉNÉRALE'},
+   {id:'7002638099129928965',title:'Apprendre autrement',channel:'Créateur éducatif TikTok',tag:'CULTURE GÉNÉRALE'}
   ];
-  let order=[],cursor=0;
+  let order=[],cursor=0,activeFrame=null;
   const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-  function card(v){
-   return '<article class="nx-video-card"><div class="nx-video-frame" data-video-frame="'+v.id+'"><button class="nx-video-play" type="button" data-play-video="'+v.id+'" aria-label="Lire '+esc(v.title)+'"><img src="https://img.youtube.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><span class="nx-play-icon">▶</span><span class="nx-play-label">Lire dans NEXORA</span></button></div><div class="nx-video-info"><div class="nx-video-meta"><span class="nx-tag">'+v.tag+'</span><span class="nx-video-date">'+esc(v.date)+'</span></div><h3>'+esc(v.title)+'</h3><p class="nx-muted">'+esc(v.channel)+'</p><p>'+esc(v.desc)+'</p><div class="nx-video-actions"><span>▶ Lecture intégrée</span><a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">Source vidéo ↗</a></div></div></article>';
+  panel('<section class="nx-tiktok-page"><div class="nx-tiktok-feed" id="nxTikTokFeed"></div><div class="nx-tiktok-loader" id="nxTikTokLoader">Chargement des découvertes…</div></section>');
+  const feed=document.getElementById('nxTikTokFeed'),loader=document.getElementById('nxTikTokLoader');
+  function makeCard(v){
+   const card=document.createElement('article');card.className='nx-tiktok-card';card.dataset.videoId=v.id;
+   const player=document.createElement('div');player.className='nx-tiktok-player';
+   const overlay=document.createElement('div');overlay.className='nx-tiktok-overlay';
+   overlay.innerHTML='<span class="nx-tiktok-tag">'+esc(v.tag)+'</span><h2>'+esc(v.title)+'</h2><p>'+esc(v.channel)+' · Vidéo TikTok</p><a href="https://www.tiktok.com/player/v1/'+encodeURIComponent(v.id)+'" target="_blank" rel="noopener">Voir la publication sur TikTok ↗</a>';
+   card.append(player,overlay);return card;
   }
-  panel('<section class="nx-culture-head"><span class="nx-tag">LE FIL DES CURIEUX</span><h2>Culture générale</h2><p>Appuie sur Lire dans NEXORA pour lancer la vidéo, puis continue à faire défiler.</p><div class="nx-culture-topics"><span>🌍 Monde</span><span>🏛️ Histoire</span><span>🔬 Sciences</span><span>🎨 Arts</span><span>🧠 Idées</span></div></section><div class="nx-video-feed" id="nxVideoFeed"></div><div class="nx-feed-loader" id="nxFeedLoader"><span class="nx-feed-spinner"></span><span>Chargement de la suite…</span></div><p class="nx-feed-note">Les vidéos sont lues dans le lecteur intégré de NEXORA et diffusées par leurs chaînes d’origine.</p></section>');
-  const feed=document.getElementById('nxVideoFeed'),loader=document.getElementById('nxFeedLoader');
-  feed.addEventListener('click',ev=>{
-   const btn=ev.target.closest('[data-play-video]');if(!btn)return;
-   const id=btn.dataset.playVideo,frame=btn.closest('[data-video-frame]');if(!frame)return;
-   const iframe=document.createElement('iframe');
-   iframe.src='https://www.youtube.com/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
-   iframe.title='Vidéo NEXORA';iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;iframe.referrerPolicy='origin';
-   frame.replaceChildren(iframe);
-  });
+  function loadPlayer(card){
+   if(card.dataset.loaded==='1')return;
+   const id=card.dataset.videoId,frame=document.createElement('iframe');
+   frame.src='https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&muted=1&controls=1&description=0&music_info=0&loop=0';
+   frame.title='Vidéo TikTok éducative';frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.loading='eager';
+   card.querySelector('.nx-tiktok-player').appendChild(frame);card.dataset.loaded='1';
+  }
   function addBatch(){
    if(!feed.isConnected)return;
    if(cursor>=order.length){order=shuffle(videos);cursor=0}
-   const fragment=document.createDocumentFragment();
-   for(let i=0;i<3;i++){if(cursor>=order.length){order=shuffle(videos);cursor=0}const wrap=document.createElement('div');wrap.innerHTML=card(order[cursor++]);fragment.appendChild(wrap.firstElementChild)}
-   feed.appendChild(fragment);loader.querySelector('span:last-child').textContent='Encore des découvertes à faire défiler';
+   const frag=document.createDocumentFragment();
+   for(let i=0;i<3;i++){if(cursor>=order.length){order=shuffle(videos);cursor=0}frag.appendChild(makeCard(order[cursor++]))}
+   feed.appendChild(frag);
   }
-  order=shuffle(videos);addBatch();
-  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))addBatch()},{rootMargin:'700px 0px'});observer.observe(loader)}
-  else{const more=document.createElement('button');more.className='btn';more.textContent='Charger la suite';more.onclick=addBatch;loader.replaceChildren(more)}
- }
- function dsView(){
+  order=shuffle(videos);addBatch();addBatch();
+  if('IntersectionObserver' in window){
+   const playerObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+     const card=entry.target,frame=card.querySelector('iframe');
+     if(entry.isIntersecting&&entry.intersectionRatio>=0.62){
+      loadPlayer(card);
+      if(activeFrame&&activeFrame!==frame&&activeFrame.contentWindow)activeFrame.contentWindow.postMessage({type:'pause',value:null,'x-tiktok-player':true},'*');
+      const current=card.querySelector('iframe');activeFrame=current;
+      if(current&&current.contentWindow)current.contentWindow.postMessage({type:'play',value:null,'x-tiktok-player':true},'*');
+     }else if(frame&&frame.contentWindow){frame.contentWindow.postMessage({type:'pause',value:null,'x-tiktok-player':true},'*');if(activeFrame===frame)activeFrame=null}
+    });
+   },{root:feed,threshold:[0,0.62,0.85]});
+   const cardObserver=new MutationObserver(()=>feed.querySelectorAll('.nx-tiktok-card:not([data-observed])').forEach(card=>{card.dataset.observed='1';playerObserver.observe(card)}));
+   cardObserver.observe(feed,{childList:true});
+   feed.querySelectorAll('.nx-tiktok-card').forEach(card=>{card.dataset.observed='1';playerObserver.observe(card)});
+   const moreObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))addBatch()},{root:feed,rootMargin:'1200px 0px'});
+   moreObserver.observe(loader);
+  }else{
+   feed.addEventListener('scroll',()=>{if(feed.scrollTop+feed.clientHeight>feed.scrollHeight-900)addBatch()},{passive:true});
+   loadPlayer(feed.querySelector('.nx-tiktok-card'));
+  }
+ } function dsView(){
   const {level,subject}=selected(),mods=(NEXORA_COURSES[level]||{})[subject]||[];
   const month=new Date().toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   const questions=mods.map((m,i)=>({q:m.qcm.question,choices:m.qcm.choices,answer:m.qcm.answer,why:m.qcm.explanation,topic:m.title}));
@@ -160,3 +181,5 @@ style.textContent += "\n.nx-culture-head{margin-bottom:16px}.nx-video-feed{displ
 
 /* Lecteur vidéo intégré activé au toucher */
 style.textContent += "\n.nx-video-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#111;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}.nx-video-play img{width:100%;height:100%;object-fit:cover;opacity:.82}.nx-play-icon{position:absolute;display:grid;place-items:center;width:68px;height:48px;border-radius:14px;background:#d71920;color:white;font-size:27px;padding-left:4px;box-shadow:0 3px 14px #0006}.nx-play-label{position:absolute;bottom:12px;left:12px;padding:7px 11px;border-radius:20px;background:#171421d9;color:#fff;font-size:12px;font-weight:700}.nx-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}\n";
+
+style.textContent += "\nbody:has(.nx-tiktok-feed){background:#050505}\nbody:has(.nx-tiktok-feed) header,body:has(.nx-tiktok-feed) main>.welcome,body:has(.nx-tiktok-feed) main>.controls,body:has(.nx-tiktok-feed) main>.progress{display:none!important}\nbody:has(.nx-tiktok-feed) main{max-width:none;margin:0;padding:0 0 calc(64px + env(safe-area-inset-bottom))!important}\nbody:has(.nx-tiktok-feed) #nxPanels{margin:0;padding:0}\n.nx-tiktok-page{margin:0;background:#050505;color:#fff}\n.nx-tiktok-feed{height:calc(100dvh - 64px - env(safe-area-inset-bottom));width:100%;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scrollbar-width:none;background:#050505}\n.nx-tiktok-feed::-webkit-scrollbar{display:none}\n.nx-tiktok-card{height:100%;min-height:100%;width:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#050505}\n.nx-tiktok-player{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#050505}\n.nx-tiktok-player iframe{width:100%;height:100%;position:absolute;inset:0;border:0;background:#050505}\n.nx-tiktok-overlay{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:70px 18px 22px;color:#fff;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.78))}\n.nx-tiktok-overlay h2{font-size:19px;line-height:1.25;margin:9px 0 5px;text-shadow:0 1px 5px #000}\n.nx-tiktok-overlay p{font-size:13px;margin:4px 0 9px}\n.nx-tiktok-overlay a{pointer-events:auto;color:#fff;font-size:12px;font-weight:700;text-decoration:underline}\n.nx-tiktok-tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#6c4ce8;color:#fff;font-size:10px;font-weight:900;letter-spacing:.04em}\n.nx-tiktok-loader{height:1px;overflow:hidden;color:transparent;background:#050505}\n.nx-tabs{z-index:80}\nbody:has(.nx-tiktok-feed) .nx-tabs{background:#090909!important;border-color:#252525!important}\nbody:has(.nx-tiktok-feed) .nx-tabs button{color:#aaa!important}\nbody:has(.nx-tiktok-feed) .nx-tabs button.active{color:#fff!important;background:#34206f!important}\n@media(min-width:700px){.nx-tiktok-card{max-width:560px;margin:0 auto}.nx-tiktok-feed{background:#050505}}";
