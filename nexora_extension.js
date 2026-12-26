@@ -21,10 +21,11 @@ const NEXORA_PRACTICE = {"brevet": [{"matiere": "Français", "titre": "Sujet d'e
  .nx-muted{color:#77738b;font-size:13px}
  `;
  document.head.append(style);
- original.style.display='none';if(original.previousElementSibling)original.previousElementSibling.style.display='none';
+ 
  const nav=document.createElement('nav');nav.className='nx-tabs';nav.innerHTML='<button data-tab="cours" class="active">Cours enrichis</button><button data-tab="ds">Mini-DS mensuels</button><button data-tab="annales">Annales Brevet & BAC</button><button data-tab="saisons">Événements saisonniers</button><button data-tab="portails">École Directe / PRONOTE</button>';
  const panels=document.createElement('div');panels.id='nxPanels';
  const original=document.getElementById('courses');
+ original.style.display='none';if(original.previousElementSibling)original.previousElementSibling.style.display='none';
  original.parentNode.insertBefore(nav,original);original.parentNode.insertBefore(panels,original);
  let active='cours',timer=null,remaining=300,dsIndex=0;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
