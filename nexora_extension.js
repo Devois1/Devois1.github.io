@@ -81,9 +81,9 @@ const NEXORA_PRACTICE = {"brevet": [{"matiere": "Français", "titre": "Sujet d'e
    {id:'7002507803566820613',title:'Découvertes et apprentissages',channel:'Créateur éducatif TikTok',tag:'CULTURE GÉNÉRALE'},
    {id:'7002638099129928965',title:'Apprendre autrement',channel:'Créateur éducatif TikTok',tag:'CULTURE GÉNÉRALE'}
   ];
-  let order=[],cursor=0,activeFrame=null;
+  let order=[],cursor=0;
   const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-  panel('<section class="nx-tiktok-page"><div class="nx-tiktok-feed" id="nxTikTokFeed"></div><div class="nx-tiktok-loader" id="nxTikTokLoader">Chargement des découvertes…</div></section>');
+  panel('<section class="nx-tiktok-page"><div class="nx-tiktok-feed" id="nxTikTokFeed"><div class="nx-tiktok-loader" id="nxTikTokLoader">Chargement des découvertes…</div></div></section>');
   const feed=document.getElementById('nxTikTokFeed'),loader=document.getElementById('nxTikTokLoader');
   function makeCard(v){
    const card=document.createElement('article');card.className='nx-tiktok-card';card.dataset.videoId=v.id;
@@ -113,10 +113,10 @@ const NEXORA_PRACTICE = {"brevet": [{"matiere": "Français", "titre": "Sujet d'e
      const card=entry.target,frame=card.querySelector('iframe');
      if(entry.isIntersecting&&entry.intersectionRatio>=0.62){
       loadPlayer(card);
-      if(activeFrame&&activeFrame!==frame&&activeFrame.contentWindow)activeFrame.contentWindow.postMessage({type:'pause',value:null,'x-tiktok-player':true},'*');
-      const current=card.querySelector('iframe');activeFrame=current;
+      const current=card.querySelector('iframe');
+      feed.querySelectorAll('.nx-tiktok-card iframe').forEach(other=>{if(other!==current&&other.contentWindow)other.contentWindow.postMessage({type:'pause',value:null,'x-tiktok-player':true},'*')});
       if(current&&current.contentWindow)current.contentWindow.postMessage({type:'play',value:null,'x-tiktok-player':true},'*');
-     }else if(frame&&frame.contentWindow){frame.contentWindow.postMessage({type:'pause',value:null,'x-tiktok-player':true},'*');if(activeFrame===frame)activeFrame=null}
+     }else if(frame&&frame.contentWindow){frame.contentWindow.postMessage({type:'pause',value:null,'x-tiktok-player':true},'*')}
     });
    },{root:feed,threshold:[0,0.62,0.85]});
    const cardObserver=new MutationObserver(()=>feed.querySelectorAll('.nx-tiktok-card:not([data-observed])').forEach(card=>{card.dataset.observed='1';playerObserver.observe(card)}));
